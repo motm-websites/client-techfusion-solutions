@@ -1,0 +1,167 @@
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-fg, #111111);
+      color: var(--brand-bg, #ffffff);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 4rem 2.5rem 2rem;
+    }
+
+    #footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    #footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    #footer-brand-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    #footer-tagline {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 32ch;
+    }
+
+    #footer-contact-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-col-heading {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-contact-link {
+      display: inline-block;
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      line-height: 1.6;
+    }
+
+    .footer-contact-link:hover {
+      color: var(--brand-bg, #ffffff);
+    }
+
+    #footer-nav-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-nav-link {
+      display: inline-block;
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      line-height: 1.6;
+    }
+
+    .footer-nav-link:hover {
+      color: var(--brand-bg, #ffffff);
+    }
+
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    #footer-copy {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.3);
+      line-height: 1.5;
+    }
+
+    #footer-email-cta {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 1px;
+    }
+
+    #footer-email-cta:hover {
+      color: var(--brand-bg, #ffffff);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 680px) {
+      #footer {
+        padding: 3rem 1.25rem 1.75rem;
+      }
+
+      #footer-top {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-top">
+
+      <div id="footer-brand">
+        <div id="footer-brand-logo">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/techfusion-solutions.png" alt="TechFusion Solutions logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy">
+        </div>
+        <p id="footer-tagline">Architecture and design work that earns its place. Built to last, designed to perform.</p>
+      </div>
+
+      <div id="footer-contact-col">
+        <p class="footer-col-heading">Get in touch</p>
+        <a class="footer-contact-link" href="mailto:shrutikapile16@gmail.com">shrutikapile16@gmail.com</a>
+        <a class="footer-contact-link" href="#contact">Send a message →</a>
+      </div>
+
+    </div>
+
+    <div id="footer-bottom">
+      <span id="footer-copy">© <span id="footer-year"></span> All rights reserved.</span>
+      <a id="footer-email-cta" href="mailto:shrutikapile16@gmail.com">shrutikapile16@gmail.com</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</footer>

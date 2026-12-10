@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFusion Solutions – Custom Hardware &amp; Smart Gadget Solutions</title>
+  <meta name="description" content="TechFusion Solutions designs and builds custom hardware solutions and smart gadgets by combining hardware and software engineering under one roof. Explore our services and proof-of-concept projects.">
+  <meta property="og:title" content="TechFusion Solutions – Custom Hardware &amp; Smart Gadget Solutions">
+  <meta property="og:description" content="TechFusion Solutions designs and builds custom hardware solutions and smart gadgets by combining hardware and software engineering under one roof.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: replace content below with absolute live URL -->
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta name="theme-color" content="#111111">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #d3d3d3;
+      --brand-accent-2: #989898;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --canvas: #f7f7f6;
+      --panel: #ffffff;
+      --panel-tinted: #f2f2f0;
+      --border: #e4e4e1;
+      --fg-primary: #111111;
+      --fg-secondary: #555550;
+      --fg-muted: #888880;
+      --accent: #111111;
+      --accent-hover: #333330;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* ── RESET & BASE ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background: var(--canvas);
+    }
+    body {
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--fg-primary);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── LAYOUT HELPERS ─────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 100px;
+      padding-bottom: 5rem;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(to right, rgba(17,17,17,0.82) 0%, rgba(17,17,17,0.60) 55%, rgba(17,17,17,0.18) 100%),
+        linear-gradient(to bottom, rgba(17,17,17,0.35) 0%, transparent 40%, rgba(17,17,17,0.55) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .page-hero-inner {
+      max-width: 680px;
+    }
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1.25rem;
+    }
+
+    .page-hero-inner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-bottom: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .page-hero-inner h1 .accent-word {
+      color: var(--brand-accent);
+    }
+
+    .page-hero-inner p {
+      font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+      line-height: 1.72;
+      color: rgba(255,255,255,0.78);
+      max-width: 62ch;
+      margin-bottom: 1.1rem;
+    }
+
+    .page-hero-inner p + p {
+      margin-top: 0;
+    }
+
+    .page-hero-actions {
+      margin-top: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* ── BUTTONS ────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1.75rem;
+      cursor: pointer;
+      border: none;
+      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      text-shadow: none;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--brand-fg);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #111111;
+    }
+    .btn-primary:hover {
+      background: var(--brand-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(17,17,17,0.18);
+    }
+
+    .btn-dark {
+      background: var(--fg-primary);
+      color: #ffffff;
+    }
+    .btn-dark:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(17,17,17,0.14);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.88);
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.75);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+
+    /* ── MARQUEE ────────────────────────────────────────────── */
+    .marquee-band {
+      background: var(--fg-primary);
+      color: rgba(255,255,255,0.72);
+      overflow: hidden;
+      padding: 0.85rem 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee-scroll 32s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-inline: 2.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--brand-accent-2);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ── ABOUT ──────────────────────────────────────────────── */
+    .about-section {
+      padding-block: clamp(4rem, 8vw, 7rem);
+      background: var(--panel);
+    }
+
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: stretch;
+    }
+
+    .split-image-col {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 320px;
+    }
+
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .split-content-col h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--fg-primary);
+    }
+
+    .split-content-col p {
+      font-size: 0.98rem;
+      line-height: 1.78;
+      color: var(--fg-secondary);
+      max-width: 58ch;
+    }
+
+    .split-content-col p + p {
+      margin-top: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .split-band {
+        grid-template-columns: 1fr;
+      }
+      .split-image-col {
+        min-height: 240px;
+        order: -1;
+      }
+    }
+
+    /* ── SERVICES ───────────────────────────────────────────── */
+    .services-section {
+      padding-block: clamp(4rem, 8vw, 7rem);
+      background: var(--canvas);
+    }
+
+    .section-header {
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      max-width: 720px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--fg-primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--fg-secondary);
+      max-width: 62ch;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--fg-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.32s var(--ease-out);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(17,17,17,0.09);
+      border-color: var(--brand-accent-2);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-number {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--fg-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--fg-primary);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: var(--fg-secondary);
+    }
+
+    /* ── PROJECTS ───────────────────────────────────────────── */
+    .projects-section {
+      padding-block: clamp(4rem, 8vw, 7rem);
+      background: var(--fg-primary);
+    }
+
+    .projects-section .section-header h2,
+    .projects-section .section-kicker {
+      color: rgba(255,255,255,0.9);
+    }
+    .projects-section .section-header p {
+      color: rgba(255,255,255,0.58);
+    }
+    .projects-section .section-kicker {
+      color: var(--brand-accent-2);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.38);
+    }
+
+    .project-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .project-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .project-card:hover .project-card-img img {
+      transform: scale(1.04);
+    }
+
+    .project-card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 0.65rem;
+      line-height: 1.3;
+    }
+
+    .project-card-body p {
+      font-size: 0.875rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.52);
+      flex: 1;
+    }
+
+    /* ── WHY US ─────────────────────────────────────────────── */
+    .why-section {
+      padding-block: clamp(4rem, 8vw, 7rem);
+      background: var(--panel-tinted);
+    }
+
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .why-left h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--fg-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .why-left h2 em {
+      font-style: normal;
+      color: var(--brand-accent-2);
+      text-decoration: underline;
+      text-decoration-color: var(--brand-accent);
+      text-underline-offset: 4px;
+    }
+
+    .why-left .why-actions {
+      margin-top: 2.25rem;
+    }
+
+    .why-right p {
+      font-size: 0.975rem;
+      line-height: 1.8;
+      color: var(--fg-secondary);
+      margin-bottom: 1.2rem;
+    }
+
+    .why-right p:last-child {
+      margin-bottom: 0;
+    }
+
+    .why-pillars {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .why-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s;
+    }
+
+    .why-pillar:hover {
+      border-color: var(--brand-accent-2);
+    }
+
+    .why-pillar-num {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--fg-muted);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+      padding-top: 0.1rem;
+    }
+
+    .why-pillar-text {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--fg-primary);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      .why-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── CONTACT ────────────────────────────────────────────── */
+    .contact-section {
+      padding-block: clamp(4rem, 8vw, 7rem);
+      background: var(--canvas);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--fg-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-info p {
+      font-size: 0.975rem;
+      line-height: 1.78;
+      color: var(--fg-secondary);
+      max-width: 52ch;
+    }
+
+    .contact-detail-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .contact-detail-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      min-width: 60px;
+      padding-top: 0.1rem;
+    }
+
+    .contact-detail-value {
+      font-size: 0.9rem;
+      color: var(--fg-primary);
+      font-weight: 500;
+    }
+
+    .contact-detail-value a {
+      color: var(--fg-primary);
+      transition: color 0.18s;
+    }
+
+    .contact-detail-value a:hover {
+      color: var(--brand-accent-2);
+    }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--fg-secondary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--fg-primary);
+      background: var(--canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--fg-muted);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--fg-primary);
+      box-shadow: 0 0 0 3px rgba(17,17,17,0.08);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-submit-row {
+      margin-top: 0.5rem;
+    }
+
+    .form-submit-row .btn {
+      width: 100%;
+    }
+
+    .form-message {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      display: none;
+    }
+
+    .form-message.success {
+      background: #f0faf0;
+      border: 1px solid #c3e6c3;
+      color: #286028;
+      display: block;
+    }
+
+    .form-message.error {
+      background: #fff0f0;
+      border: 1px solid #e6c3c3;
+      color: #602828;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── SCROLL ANIMATIONS ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.68s var(--ease-out), transform 0.68s var(--ease-out);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+    .reveal-delay-5 { transition-delay: 0.40s; }
+
+    .reveal.in.reveal-delay-1,
+    .reveal.in.reveal-delay-2,
+    .reveal.in.reveal-delay-3,
+    .reveal.in.reveal-delay-4,
+    .reveal.in.reveal-delay-5 {
+      transition-delay: var(--delay, 0s);
+    }
+
+    /* ── BACKGROUND ENVIRONMENT ─────────────────────────────── */
+    .env-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* ── REDUCED MOTION ─────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ── FOCUS VISIBLE ──────────────────────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--fg-primary);
+      outline-offset: 3px;
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 72px;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    #nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-links a {
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.2s ease;
+    }
+
+    #nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--brand-accent, #d3d3d3);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.25s ease;
+    }
+
+    #nav-links a:hover {
+      color: var(--brand-fg, #111111);
+    }
+
+    #nav-links a:hover::after,
+    #nav-links a.nav-current::after {
+      transform: scaleX(1);
+    }
+
+    #nav-links a.nav-current {
+      color: var(--brand-fg, #111111);
+    }
+
+    #nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.4rem;
+      background: var(--brand-fg, #111111);
+      color: var(--brand-bg, #ffffff);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #nav-cta:hover {
+      background: var(--brand-accent-2, #989898);
+      color: var(--brand-bg, #ffffff);
+    }
+
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--brand-fg, #111111);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    #nav.mobile-open #nav-hamburger span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    #nav.mobile-open #nav-hamburger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #nav.mobile-open #nav-hamburger span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    #nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 1.5rem 2.5rem 2rem;
+      flex-direction: column;
+      gap: 0;
+      z-index: 999;
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    #nav.mobile-open #nav-mobile-panel {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #nav-mobile-panel a {
+      display: block;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      transition: color 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+
+    #nav-mobile-panel a:last-of-type {
+      border-bottom: none;
+    }
+
+    #nav-mobile-panel a:hover {
+      color: var(--brand-accent-2, #989898);
+    }
+
+    #nav-mobile-cta {
+      margin-top: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      background: var(--brand-fg, #111111);
+      color: var(--brand-bg, #ffffff) !important;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      border-bottom: none !important;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      #nav-links,
+      #nav-cta {
+        display: none;
+      }
+
+      #nav-hamburger {
+        display: flex;
+      }
+
+      #nav-mobile-panel {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav {
+        padding: 0 1.25rem;
+      }
+
+      #nav-mobile-panel {
+        padding: 1.25rem 1.25rem 1.75rem;
+      }
+    }
+  </style>
+
+  <a id="nav-logo" href="/">
+    <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/techfusion-solutions.png" alt="TechFusion Solutions logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+  </a>
+
+  <ul id="nav-links" role="list">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a id="nav-cta" href="#contact">Get in touch</a>
+
+  <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div id="nav-mobile-panel" role="dialog" aria-label="Navigation menu">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#contact">Contact</a>
+    <a id="nav-mobile-cta" href="#contact">Get in touch</a>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      var hamburger = document.getElementById('nav-hamburger');
+      var mobilePanel = document.getElementById('nav-mobile-panel');
+
+      // Scroll state
+      function updateScrolled() {
+        if (window.scrollY > 24) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateScrolled, { passive: true });
+      updateScrolled();
+
+      // Hamburger toggle
+      if (hamburger) {
+        hamburger.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('mobile-open');
+          hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+
+      // Close mobile panel on link click
+      if (mobilePanel) {
+        mobilePanel.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            nav.classList.remove('mobile-open');
+            if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Close on outside click
+      document.addEventListener('click', function (e) {
+        if (nav.classList.contains('mobile-open') && !nav.contains(e.target)) {
+          nav.classList.remove('mobile-open');
+          if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Active state via hash
+      function setActive() {
+        var hash = window.location.hash;
+        nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          if (a.getAttribute('href') === hash) {
+            a.classList.add('nav-current');
+          } else {
+            a.classList.remove('nav-current');
+          }
+        });
+      }
+      window.addEventListener('hashchange', setActive);
+      setActive();
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+<!-- Grain overlay -->
+  <div class="env-grain" aria-hidden="true"></div>
+
+  <!-- Skip link -->
+  <a href="#main" style="position:absolute;left:-9999px;top:0;z-index:10000;background:#111;color:#fff;padding:0.5rem 1rem;border-radius:0 0 6px 6px;font-size:0.85rem;font-weight:600;" onfocus="this.style.left='0'">Skip to main content</a>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section class="page-hero" id="hero">
+      <div class="page-hero-bg">
+        <img src="assets/hero-bg.jpg" alt="" role="presentation" aria-hidden="true">
+      </div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content container">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker">Custom Hardware &amp; Smart Gadgets</p>
+          <h1>Custom Hardware and Smart Gadgets, <span class="accent-word">Built to Work Together</span></h1>
+          <p>TechFusion Solutions designs and builds connected products where the physical device and the software that runs it are engineered as a single, coherent system. From IoT sensors and smart home devices to embedded firmware and mobile control applications, every product we create is the result of hardware and software developed in coordination — not bolted together after the fact.</p>
+          <p>If you have an idea for a smart gadget, a connected device, or an automated system, we can take it from concept to working product.</p>
+          <div class="page-hero-actions">
+            <a href="#contact" class="btn btn-primary">Get in Touch</a>
+            <a href="#services" class="btn btn-outline">Our Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MARQUEE ───────────────────────────────────────────── -->
+    <div class="marquee-band" aria-label="Services overview" role="region">
+      <div class="marquee-track" aria-hidden="true">
+        <!-- Two copies for seamless loop -->
+        <span class="marquee-item">Smart Gadgets<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Hardware Development<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Software Development<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Hardware–Software Integration<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Automation &amp; IoT<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Embedded Systems<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Microcontrollers<span class="marquee-dot"></span></span>
+        <span class="marquee-item">IoT Sensors<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Mobile Applications<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Circuit Board Design<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Smart Gadgets<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Hardware Development<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Software Development<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Hardware–Software Integration<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Automation &amp; IoT<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Embedded Systems<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Microcontrollers<span class="marquee-dot"></span></span>
+        <span class="marquee-item">IoT Sensors<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Mobile Applications<span class="marquee-dot"></span></span>
+        <span class="marquee-item">Circuit Board Design<span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- ── ABOUT ─────────────────────────────────────────────── -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/about-img.jpg" alt="Two engineers collaborating — one examining a circuit board, the other reviewing firmware code on a laptop" loading="lazy">
+          </div>
+          <div class="split-content-col">
+            <span class="section-kicker reveal">About TechFusion</span>
+            <h2 class="reveal reveal-delay-1" style="--delay:0.08s">What TechFusion Solutions Does</h2>
+            <p class="reveal reveal-delay-2" style="--delay:0.16s">TechFusion Solutions exists to close the gap between physical hardware and the software that gives it purpose. We build custom hardware products — circuit boards, microcontrollers, embedded systems, and smart gadgets — alongside the firmware, mobile apps, and web dashboards that make those products useful, controllable, and intelligent.</p>
+            <p class="reveal reveal-delay-3" style="--delay:0.24s">Most connected products fail not because the hardware is wrong or the software is buggy, but because the two were designed by separate teams with different priorities. At TechFusion Solutions, hardware development and software development happen in the same process, with the same goal: a finished product that monitors, controls, and automates the way it was intended to.</p>
+            <p class="reveal reveal-delay-4" style="--delay:0.32s">Our work spans smart home devices, IoT sensors, GPS tracking hardware, voice-controlled gadgets, and energy management systems — products where the integration between chip and code is what determines whether the device actually performs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ──────────────────────────────────────────── -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker reveal">What We Do</span>
+          <h2 class="reveal reveal-delay-1" style="--delay:0.08s">What We Build and How We Build It</h2>
+          <p class="reveal reveal-delay-2" style="--delay:0.16s">TechFusion Solutions covers the full range of disciplines required to bring a connected hardware product to life — from the electronic components and embedded code at the core, to the applications and dashboards users interact with every day.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card reveal" style="--delay:0.04s">
+            <div class="service-number">01</div>
+            <h3>Smart Gadgets</h3>
+            <p>We design and develop IoT devices, smart watches, smart home devices, and sensors. These are finished, functional products built around specific use cases — not generic modules repurposed for a brief. Each gadget is engineered to communicate reliably with the software layer it depends on.</p>
+          </div>
+          <div class="service-card reveal" style="--delay:0.08s">
+            <div class="service-number">02</div>
+            <h3>Hardware Development</h3>
+            <p>Our hardware work covers microcontrollers, custom circuit boards, embedded systems, and electronic components. We handle schematic design, component selection, and board development for products that need to perform predictably in real operating conditions.</p>
+          </div>
+          <div class="service-card reveal" style="--delay:0.12s">
+            <div class="service-number">03</div>
+            <h3>Software Development</h3>
+            <p>We write the mobile applications, web dashboards, firmware, and device-control software that bring hardware to life. Because our software engineers work alongside our hardware team, the code is written with the specific constraints and capabilities of the device in mind from day one.</p>
+          </div>
+          <div class="service-card reveal" style="--delay:0.16s">
+            <div class="service-number">04</div>
+            <h3>Hardware and Software Integration</h3>
+            <p>Connecting physical devices with software to monitor, control, and automate operations is where many projects stall. We handle the integration layer directly — protocols, data pipelines, real-time communication between device and application — so the finished system behaves as a single product, not two separate ones.</p>
+          </div>
+          <div class="service-card reveal" style="--delay:0.20s">
+            <div class="service-number">05</div>
+            <h3>Automation and IoT</h3>
+            <p>We build systems for real-time monitoring, remote access, and intelligent device management. Whether the goal is automating a process, tracking conditions across locations, or giving operators remote control over physical equipment, we design the IoT architecture and the automation logic together.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS ──────────────────────────────────────────── -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker reveal">Our Work</span>
+          <h2 class="reveal reveal-delay-1" style="--delay:0.08s">Proof-of-Concept Projects</h2>
+          <p class="reveal reveal-delay-2" style="--delay:0.16s">The following projects represent the range of connected hardware products TechFusion Solutions has designed and built. Each one required coordinating custom hardware with purpose-built software to produce a working, integrated system.</p>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card reveal" style="--delay:0.04s">
+            <div class="project-card-img">
+              <img src="assets/project-smarthome.jpg" alt="Modern living room with smart home automation panel and intelligent lighting active" loading="lazy">
+            </div>
+            <div class="project-card-body">
+              <h3>Smart Home Automation System</h3>
+              <p>A whole-home automation system connecting lighting, climate, and appliance control through a single interface. The project involved custom sensor hardware, embedded firmware for device communication, and a mobile application giving residents real-time control and scheduling from anywhere.</p>
+            </div>
+          </div>
+          <div class="project-card reveal" style="--delay:0.08s">
+            <div class="project-card-img">
+              <img src="assets/project-security.jpg" alt="Connected security camera module with motion sensor mounted at a building entrance" loading="lazy">
+            </div>
+            <div class="project-card-body">
+              <h3>Smart Security and Surveillance Devices</h3>
+              <p>Connected security hardware built around camera modules, motion sensors, and alert logic. The system feeds live data to a web dashboard, triggers notifications based on configurable thresholds, and stores event logs remotely — with the hardware and software designed to work as one system rather than patched together from off-the-shelf components.</p>
+            </div>
+          </div>
+          <div class="project-card reveal" style="--delay:0.12s">
+            <div class="project-card-img">
+              <img src="assets/project-iot-temp.jpg" alt="Network of IoT temperature sensor nodes mounted across industrial warehouse shelving" loading="lazy">
+            </div>
+            <div class="project-card-body">
+              <h3>IoT-Based Temperature Monitoring System</h3>
+              <p>A network of temperature sensors reporting to a central platform in real time. The hardware was designed for accuracy and low-power operation across multiple monitoring points, while the software layer handles data aggregation, threshold alerts, and historical charting through a web dashboard.</p>
+            </div>
+          </div>
+          <div class="project-card reveal" style="--delay:0.04s">
+            <div class="project-card-img">
+              <img src="assets/project-energy.jpg" alt="Custom energy monitoring hardware with current-clamp sensor inside an electrical panel" loading="lazy">
+            </div>
+            <div class="project-card-body">
+              <h3>Smart Energy Management System</h3>
+              <p>A device-level energy monitoring system that tracks consumption across circuits and surfaces the data through a control dashboard. The hardware measures current draw at the source; the software processes and presents that data so users can identify usage patterns and act on them.</p>
+            </div>
+          </div>
+          <div class="project-card reveal" style="--delay:0.08s">
+            <div class="project-card-img">
+              <img src="assets/project-gps.jpg" alt="Compact custom GPS tracking module with antenna mounted inside a vehicle dashboard" loading="lazy">
+            </div>
+            <div class="project-card-body">
+              <h3>GPS-Based Tracking Devices</h3>
+              <p>Custom GPS hardware designed for asset or vehicle tracking, paired with a live-map web interface. The devices transmit location data at configurable intervals, and the software platform stores position history, displays live tracking, and supports geo-fence alerts when tracked assets cross defined boundaries.</p>
+            </div>
+          </div>
+          <div class="project-card reveal" style="--delay:0.12s">
+            <div class="project-card-img">
+              <img src="assets/project-voice.jpg" alt="Sleek cylindrical voice-controlled smart gadget with LED ring on a minimalist desk" loading="lazy">
+            </div>
+            <div class="project-card-body">
+              <h3>Voice-Controlled Smart Gadgets</h3>
+              <p>Consumer-facing gadgets with embedded voice recognition, allowing users to control connected devices through spoken commands. The project combined custom hardware capable of local audio processing with firmware and application logic that translates voice input into device actions without requiring a cloud round-trip for every command.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY US ─────────────────────────────────────────────── -->
+    <section class="why-section" id="why-us">
+      <div class="container">
+        <div class="why-inner">
+          <div class="why-left">
+            <span class="section-kicker reveal">Why TechFusion</span>
+            <h2 class="reveal reveal-delay-1" style="--delay:0.08s">One Team for the <em>Entire Product</em></h2>
+            <div class="why-pillars reveal reveal-delay-2" style="--delay:0.16s">
+              <div class="why-pillar">
+                <span class="why-pillar-num">01</span>
+                <span class="why-pillar-text">Hardware Development</span>
+              </div>
+              <div class="why-pillar">
+                <span class="why-pillar-num">02</span>
+                <span class="why-pillar-text">Software Development</span>
+              </div>
+              <div class="why-pillar">
+                <span class="why-pillar-num">03</span>
+                <span class="why-pillar-text">Smart Gadget Design</span>
+              </div>
+              <div class="why-pillar">
+                <span class="why-pillar-num">04</span>
+                <span class="why-pillar-text">Hardware-Software Integration</span>
+              </div>
+              <div class="why-pillar">
+                <span class="why-pillar-num">05</span>
+                <span class="why-pillar-text">Automation &amp; IoT Architecture</span>
+              </div>
+            </div>
+            <div class="why-actions reveal reveal-delay-3" style="--delay:0.24s">
+              <a href="#contact" class="btn btn-dark">Get in Touch</a>
+            </div>
+          </div>
+          <div class="why-right">
+            <p class="reveal">Most hardware projects involve separate vendors for electronics, firmware, and software. That split creates hand-off delays, integration failures, and products where the hardware and software were never truly designed for each other.</p>
+            <p class="reveal reveal-delay-1" style="--delay:0.08s">TechFusion Solutions covers all five disciplines in a single engagement: hardware development, software development, smart gadget design, hardware-software integration, and automation and IoT architecture. The engineers working on your circuit board are the same team informing the firmware and application design. That means the product is integrated from the start, not reconciled at the end.</p>
+            <p class="reveal reveal-delay-2" style="--delay:0.16s">The services we offer are not siloed specialties packaged together for convenience. They are a connected set of capabilities that only produce consistent results when practiced together — which is what TechFusion Solutions is built to do.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ───────────────────────────────────────────── -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info">
+            <span class="section-kicker reveal">Get in Touch</span>
+            <h2 class="reveal reveal-delay-1" style="--delay:0.08s">Get in Touch</h2>
+            <p class="reveal reveal-delay-2" style="--delay:0.16s">If you have a hardware idea, a connected product to build, or a system you need automated, reach out to TechFusion Solutions. Tell us what you are trying to build and we will follow up to discuss how we can help.</p>
+            <div class="contact-detail-list reveal reveal-delay-3" style="--delay:0.24s">
+              <div class="contact-detail">
+                <span class="contact-detail-label">Email</span>
+                <span class="contact-detail-value"><a href="mailto:shrutikapile16@gmail.com">shrutikapile16@gmail.com</a></span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form-wrap reveal reveal-delay-1" style="--delay:0.08s">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Name</label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Email</label>
+                  <input type="email" id="cf-email" name="email" placeholder="your@email.com" autocomplete="email">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone">Phone</label>
+                  <input type="tel" id="cf-phone" name="phone" placeholder="Your phone number" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="cf-company">Company</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" placeholder="Tell us what you are trying to build..."></textarea>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-dark">Send Message</button>
+              </div>
+              <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── SCROLL REVEAL ─────────────────────────────────────── -->
+  <script>
+    (function() {
+      try {
+        var revealEls = document.querySelectorAll('.reveal');
+        if (!revealEls.length) return;
+
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+        revealEls.forEach(function(el) {
+          observer.observe(el);
+        });
+
+        // Pause animations on hidden tabs
+        document.addEventListener('visibilitychange', function() {
+          if (document.hidden) {
+            document.body.classList.add('paused');
+          } else {
+            document.body.classList.remove('paused');
+          }
+        });
+
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- ── CONTACT FORM (isolated script) ──────────────────────── -->
+  <script>
+    (function() {
+      const PROJECT_ID = "techfusion-solutions";
+
+      var form = document.getElementById('contact-form');
+      var msgEl = document.getElementById('form-msg');
+
+      if (!form || !msgEl) return;
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        var nameEl = document.getElementById('cf-name');
+        var emailEl = document.getElementById('cf-email');
+        var phoneEl = document.getElementById('cf-phone');
+        var companyEl = document.getElementById('cf-company');
+        var messageEl = document.getElementById('cf-message');
+
+        if (!nameEl || !emailEl || !messageEl) return;
+
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+
+        msgEl.className = 'form-message';
+        msgEl.textContent = '';
+
+        var payload = {
+          projectId: PROJECT_ID,
+          name: nameEl.value.trim(),
+          email: emailEl.value.trim(),
+          phone: phoneEl ? phoneEl.value.trim() : '',
+          company: companyEl ? companyEl.value.trim() : '',
+          message: messageEl.value.trim()
+        };
+
+        fetch('https://studio.forgegrowth.agency/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        .then(function(res) {
+          return res.json().then(function(data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        })
+        .then(function(result) {
+          if (result.ok) {
+            msgEl.className = 'form-message success';
+            msgEl.textContent = 'Message sent. We will be in touch shortly.';
+            form.reset();
+          } else {
+            var errText = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again.';
+            msgEl.className = 'form-message error';
+            msgEl.textContent = errText;
+          }
+        })
+        .catch(function() {
+          msgEl.className = 'form-message error';
+          msgEl.textContent = 'Could not send your message. Please try again or email us directly.';
+        })
+        .finally(function() {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+          }
+        });
+      });
+    })();
+  </script><!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-fg, #111111);
+      color: var(--brand-bg, #ffffff);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 4rem 2.5rem 2rem;
+    }
+
+    #footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    #footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    #footer-brand-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    #footer-tagline {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 32ch;
+    }
+
+    #footer-contact-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-col-heading {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-contact-link {
+      display: inline-block;
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      line-height: 1.6;
+    }
+
+    .footer-contact-link:hover {
+      color: var(--brand-bg, #ffffff);
+    }
+
+    #footer-nav-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-nav-link {
+      display: inline-block;
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      line-height: 1.6;
+    }
+
+    .footer-nav-link:hover {
+      color: var(--brand-bg, #ffffff);
+    }
+
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    #footer-copy {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.3);
+      line-height: 1.5;
+    }
+
+    #footer-email-cta {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 1px;
+    }
+
+    #footer-email-cta:hover {
+      color: var(--brand-bg, #ffffff);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 680px) {
+      #footer {
+        padding: 3rem 1.25rem 1.75rem;
+      }
+
+      #footer-top {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-top">
+
+      <div id="footer-brand">
+        <div id="footer-brand-logo">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/techfusion-solutions.png" alt="TechFusion Solutions logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy">
+        </div>
+        <p id="footer-tagline">Architecture and design work that earns its place. Built to last, designed to perform.</p>
+      </div>
+
+      <div id="footer-contact-col">
+        <p class="footer-col-heading">Get in touch</p>
+        <a class="footer-contact-link" href="mailto:shrutikapile16@gmail.com">shrutikapile16@gmail.com</a>
+        <a class="footer-contact-link" href="#contact">Send a message →</a>
+      </div>
+
+    </div>
+
+    <div id="footer-bottom">
+      <span id="footer-copy">© <span id="footer-year"></span> All rights reserved.</span>
+      <a id="footer-email-cta" href="mailto:shrutikapile16@gmail.com">shrutikapile16@gmail.com</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>
+
